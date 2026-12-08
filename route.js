@@ -59,3 +59,22 @@ function buildTimeline(day, catalog) {
 }
 
 export { modes, distanceKm, routeKey, buildTimeline }
+
+export const routeVariants = ['walk', 'drive', 'transit']
+
+export function withRouteVariant(day, catalog, variant) {
+  if (!routeVariants.includes(variant)) throw new Error('Unsupported route variant')
+  const modes = {}
+  day.stops.slice(1).forEach((stop, index) => {
+    const from = day.stops[index]
+    const distance = distanceKm(catalog[from.placeId], catalog[stop.placeId])
+    modes[routeKey(from.id, stop.id)] = variant === 'transit' ? (distance >= 2 ? 'metro' : 'bus') : variant
+  })
+  return { ...day, modes }
+}
+
+export function withHotel(day, placeId, stopId, previousPlaceId = null) {
+  const existing = day.stops.find(stop => stop.placeId === placeId)
+  const stops = day.stops.filter(stop => stop.placeId !== placeId && stop.placeId !== previousPlaceId)
+  return { ...day, hotelId:placeId, stops:[{ ...existing, id:existing?.id || stopId, placeId, minutes:0 }, ...stops] }
+}

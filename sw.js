@@ -1,4 +1,4 @@
-const CACHE = 'golo-shell-v1'
+const CACHE = 'golo-shell-v2'
 const CACHE_PREFIX = 'golo-shell-'
 const shell = ['./','./index.html','./style.css','./main.js','./labels.js','./catalog.js','./route.js','./planner.js','./map.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 

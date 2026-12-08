@@ -1,5 +1,5 @@
 function bounds(city) {
-  return city.id === 'paris' ? [0.052, 0.018] : [0.029, 0.037]
+  return ['paris', 'london'].includes(city.id) ? [0.052, 0.025] : [0.031, 0.037]
 }
 
 function project(city, point) {
